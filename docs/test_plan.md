@@ -141,6 +141,7 @@ Status: **met** = checked by an automated test or a measurement; **manual** = ch
 ## 6. Manual UI checklist
 
 Start the app with `uv run python app.py` (model in `models/berturk_v1/`) and check each item. Record the date, the tester and the result. Screenshots of the finished page: `docs/interface_images/` (`yorum1.png`: result, `bos_yorum.png`: empty input, `uzun_yorum.png`: truncation notice).
+Results of the final run before the release: [`final_qa.md`](final_qa.md).
 
 | ID | Steps | Expected result |
 |---|---|---|
