@@ -156,6 +156,7 @@ Data and labels are on Drive ([`data/README.md`](data/README.md) lists every fil
 | [`docs/test_plan.md`](docs/test_plan.md) | Test strategy, test files, traceability table |
 | [`docs/nfr_results.md`](docs/nfr_results.md) | NFR measurements (load and prediction time, privacy, Windows / Linux) |
 | [`docs/interface_images/`](docs/interface_images/) | Screenshots of the app |
+| [`docs/user_test.md`](docs/user_test.md) | Usability test with 5 participants (tasks, observations, SUS 96.0) |
 | [`docs/annotation/`](docs/annotation/labeling_guide.md) | Aspect definitions, boundary rules, labeling guide |
 | [`docs/data_sources.md`](docs/data_sources.md), [`docs/labeling_sample.md`](docs/labeling_sample.md), [`docs/prelabeling.md`](docs/prelabeling.md), [`docs/data_split.md`](docs/data_split.md) | Data, sampling, LLM pre-labeling, split |
 | [`docs/experiment_plan.md`](docs/experiment_plan.md), [`docs/baseline_results.md`](docs/baseline_results.md), [`docs/berturk_results.md`](docs/berturk_results.md) | Experiments and results |
