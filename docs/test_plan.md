@@ -8,11 +8,12 @@ Related documents: [`requirements.md`](requirements.md) (requirements and `predi
 
 | Level | What | How | When |
 |---|---|---|---|
-| Automated unit and contract tests | Schema, `predict()` contract and model backend, UI logic, NFR checks, evaluation, models, data pipeline, labeling tools | `uv run pytest` (29 test files under `tests/`) | Locally and in CI on every pull request |
+| Automated unit and contract tests | Schema, `predict()` contract and model backend, UI logic, NFR checks, evaluation, models, data pipeline, labeling tools | `uv run pytest` (30 test files under `tests/`) | Locally and in CI on every pull request |
 | Static checks | Code style and bugs; no data files or model weights committed | `ruff check`, `ruff format --check`, `scripts/check_no_data.py` | Pre-commit hooks and CI (`lint`, `data-guard` jobs) |
 | NFR measurements | Model loading and prediction time | `uv run python -m absa.nfr` (`src/absa/nfr.py`) | After a model change; results in [`nfr_results.md`](nfr_results.md) |
 | Model evaluation | Quality of the trained models on the frozen test set | `absa.models.baseline_full`, `absa.models.compare_models` | Once per final model (`experiment_plan.md`, `berturk_results.md`) |
 | Manual UI checks | Web interface behaviour | Checklist in section 6, screenshots in `docs/interface_images/` | Before merging UI changes and before the demo |
+| Usability test | Ease of use for people outside the team | 3 tasks and the SUS questionnaire with 5 participants ([`user_test.md`](user_test.md)); mean SUS 96.0 | Once, with the final interface |
 | Human annotation checks | Label quality and agreement | Annotation rules, kappa on an overlap set, adjudication | During labeling (section 7) |
 
 Automated tests run on Ubuntu in CI (`.github/workflows/ci.yml`, job `test`) with the dependencies pinned in `uv.lock` (NFR-5). The pytest settings are in `pyproject.toml` (`testpaths = ["tests"]`, `pythonpath = [".", "src"]`; the root entry lets `tests/test_app.py` import `app.py`).
@@ -36,6 +37,7 @@ ABSA_BACKEND=mock uv run pytest     # always mock (as in CI)
 | `test_app.py` | `analyze()` in `app.py` without a browser: result table with label and confidence, empty input gives a warning and no result without calling the model, `yok` aspects listed separately with their confidence, truncation notice for the real model and for the mock, no notice for short reviews |
 | `test_nfr.py` | NFR measurement command (`absa.nfr`): summary and pass/fail, input texts, report; privacy: a prediction writes no file and the input does not appear in logs, stdout or stderr (NFR-4) |
 | `test_smoke.py` | Package imports |
+| `test_sus.py` | SUS scoring for the user test: best / worst / neutral answers, hand-computed example, invalid answers, table and mean |
 | **Models and evaluation** | |
 | `test_evaluate.py` | Shared `evaluate()`: perfect score, hand-computed example, confusion-matrix label order, length mismatch, report lists every aspect |
 | `test_baseline.py` | TF-IDF baseline: valid labels, single-label aspects, error before `fit`, length mismatch |
